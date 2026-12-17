@@ -1,0 +1,6 @@
+{
+  "name": "Bikelp — Assurance Vélo Européenne",
+  "description": "Présentation, devis instantané et souscription en ligne à l'assurance vélo Bikelp couvrant le vol, les dommages et les dégâts accidentels sans franchise dans toute l'UE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

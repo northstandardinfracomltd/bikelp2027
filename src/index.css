@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'BikelpFont';
+  src: url('https://civilprom.s3.eu-north-1.amazonaws.com/bikelpfont.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-bikelp: 'BikelpFont', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nationwide-navy: #001538;
+  --nationwide-blue: #0046B8;
+  --nationwide-red: #E4002B;
+  --nationwide-sky: #EAF1FB;
+  --nationwide-bg: #F3F6FA;
+}
+
+* {
+  font-family: var(--font-bikelp);
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-bikelp);
+  background-color: var(--nationwide-bg);
+  color: #001538;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+select,
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+/* Squircle geometry system:
+   Uses CSS corner-shape: squircle where natively supported (Chromium desktop)
+   and automatically applies exact mathematical superellipse(2) clip-path polygons
+   via squirclePolyfill.ts on mobile / Safari / Firefox browsers. */
+.squircle-xs {
+  border-radius: 11px;
+  corner-shape: squircle;
+}
+
+.squircle-sm {
+  border-radius: 15px;
+  corner-shape: squircle;
+}
+
+.squircle {
+  border-radius: 20px;
+  corner-shape: squircle;
+}
+
+.squircle-md {
+  border-radius: 24px;
+  corner-shape: squircle;
+}
+
+.squircle-lg {
+  border-radius: 30px;
+  corner-shape: squircle;
+}
+
+.squircle-xl {
+  border-radius: 38px;
+  corner-shape: squircle;
+}
+
+/* Superellipse clip-paths for filled squircle buttons and cards */
+.squircle-clip-card {
+  border-radius: 28px;
+  corner-shape: squircle;
+  clip-path: url(#squircle-card-clip);
+}
+
+.squircle-clip-btn {
+  border-radius: 18px;
+  corner-shape: squircle;
+  clip-path: url(#squircle-btn-clip);
+}
+
+.squircle-bubble-agent {
+  border-radius: 24px 24px 24px 8px;
+  corner-shape: squircle;
+}
+
+.squircle-bubble-user {
+  border-radius: 24px 24px 8px 24px;
+  corner-shape: squircle;
+}
+
+/* Calibrate border-radius on non-native corner-shape browsers (e.g. iOS Safari)
+   so any 1px border tracks the superellipse(2) diagonal cleanly alongside clip-path */
+html.no-native-squircle .squircle-xs {
+  border-radius: 6px;
+}
+html.no-native-squircle .squircle-sm {
+  border-radius: 8px;
+}
+html.no-native-squircle .squircle {
+  border-radius: 11px;
+}
+html.no-native-squircle .squircle-md {
+  border-radius: 13px;
+}
+html.no-native-squircle .squircle-lg {
+  border-radius: 16px;
+}
+html.no-native-squircle .squircle-xl {
+  border-radius: 21px;
+}
+html.no-native-squircle .squircle-bubble-agent {
+  border-radius: 13px 13px 13px 4px;
+}
+html.no-native-squircle .squircle-bubble-user {
+  border-radius: 13px 13px 4px 13px;
+}
+
+/* Custom subtle scrollbars for split columns */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 21, 56, 0.14);
+  border-radius: 10px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 21, 56, 0.28);
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot-1 {
+  animation: typingBounce 1.2s infinite ease-in-out 0s;
+}
+.typing-dot-2 {
+  animation: typingBounce 1.2s infinite ease-in-out 0.2s;
+}
+.typing-dot-3 {
+  animation: typingBounce 1.2s infinite ease-in-out 0.4s;
+}
